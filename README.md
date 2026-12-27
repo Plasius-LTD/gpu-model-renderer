@@ -1,9 +1,9 @@
 # @plasius/gpu-model-renderer
 
-Use this bridge with exact published `@plasius/gpu-model-core@0.7.0`.
-Producer and bridge must share a core instance and module format; foreign or
-structured-cloned documents require receiving-core verification. Do not force
-overrides to bypass that boundary.
+Use `@plasius/gpu-model-core@0.7.2` for both the producer and this bridge.
+Load both with ESM `import` or both with CommonJS `require` so they can share
+one core instance. Reverify foreign or structured-cloned documents in the
+receiving core. Do not force overrides to bypass that boundary.
 
 Named empty takes remain in `animations` with id/duration and empty sampler/channel
 arrays. Names, original spans/rates and layer evidence remain on
@@ -73,7 +73,7 @@ objects and structured clones fail closed; verify clones through
 versions/module instances consistent across adapters and bridge consumers.
 The deprecated `packageBootstrap` identity export remains compatible.
 
-This bridge requires the published `@plasius/gpu-model-core` **0.7.0** contract.
+This bridge requires the published `@plasius/gpu-model-core` **0.7.2** contract.
 Source adapters and the bridge must resolve the same core module instance and
 module format. An equal version in a separate install, worker, or ESM/CJS module
 instance does not share the private verification brand. Inspect
@@ -92,11 +92,10 @@ deformation and time-dependent bounds; the bridge retains core's validated base
 geometry bounds. Legacy single-shape `weights` channels keep their existing
 meaning. New documents must not be handed to an older core instance.
 
-Published renderer **0.2.53** still accepts the mesh/material projection without
-a dependency upgrade: that projection does not evaluate node morph animation.
-Its test-only core0.5.0 dependency can remain nested because it never performs
-the private document-brand check. Source producers and this bridge, which do
-check the brand, must share core0.7.0. No resolution override is required.
+The mesh/material projection tested with `@plasius/gpu-renderer@0.2.69`
+does not evaluate node morph animation or check the private document brand.
+Its nested core can remain separate. Producers that pass verified documents
+directly to this bridge must share its core instance.
 
 Preparation retains the additional `thickness`, `specular`, `specularColor`,
 `iridescence`, `iridescenceThickness`, and `anisotropy` bindings, including their
@@ -177,15 +176,19 @@ prove the full format conformance matrix in site Story #1160: the current
 published GLB canonical importer supports a narrower texture-free static
 profile. Actual format-adapter support must be verified separately.
 
-Dependencies used by this API: runtime core `0.7.0` (canonical validation and
-diagnostics); test-only runtime `0.2.4` and renderer `0.2.53` (published consumer
-contract checks). No local package references or format SDKs are introduced.
+The runtime dependency is `@plasius/gpu-model-core@0.7.2` for canonical
+validation and diagnostics. Contract tests use `@plasius/gpu-model-runtime@0.4.1`
+and `@plasius/gpu-renderer@0.2.69`. Their nested core versions are not producer
+pins for this bridge.
+
 See [ADR 0006](docs/adrs/adr-0006-canonical-renderer-preparation.md) and the
 [design and NFR evidence](docs/design/canonical-renderer-preparation.md).
-The core adoption and module-instance constraints are specified by
-[ADR 0007](docs/adrs/adr-0007-extended-material-core-alignment.md).
-Node morph animation adoption and its limits are specified by
-[ADR 0008](docs/adrs/adr-0008-node-morph-animation-core-alignment.md).
+The following decisions record the core versions used at the time of adoption.
+Use the current runtime dependency above when integrating the bridge.
+
+- [ADR 0007 — Extended materials and module identity](docs/adrs/adr-0007-extended-material-core-alignment.md)
+- [ADR 0008 — Node morph animation](docs/adrs/adr-0008-node-morph-animation-core-alignment.md)
+- [ADR 0009 — Empty animation takes](docs/adrs/adr-0009-empty-animation-core-alignment.md)
 
 Apache-2.0. See LICENSE, SECURITY.md, and legal/.
 
