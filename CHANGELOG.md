@@ -16,7 +16,9 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Corrected the README producer pin to `@plasius/gpu-model-core@0.7.2`
+    and clarified how to share a verified document across the producer and
+    bridge using the same core instance and module format.
 
 - **Security**
   - (placeholder)
