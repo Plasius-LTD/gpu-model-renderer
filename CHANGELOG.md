@@ -16,6 +16,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.5.2] - 2026-12-27
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Corrected the README producer pin to `@plasius/gpu-model-core@0.7.2`
     and clarified how to share a verified document across the producer and
     bridge using the same core instance and module format.
@@ -546,7 +560,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.5.2...HEAD
 [1.0.0]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.0
 [1.0.13]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.13
 [1.0.17]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.17
@@ -593,3 +607,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [0.4.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.4.0
 [0.5.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.5.0
 [0.5.1]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.5.1
+[0.5.2]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.5.2
