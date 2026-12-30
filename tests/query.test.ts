@@ -130,3 +130,39 @@ describe("native placement queries", () => {
       expect(() => s.firstHit({ ...ray, ...bad })).toThrow();
   });
 });
+
+describe("native projected model footprint", () => {
+  const perspective = [1,0,0,0,0,1,0,0,0,0,-11/9,-1,0,0,-20/9,0];
+  const min = [-.5,-.5,-.5], max = [.5,.5,.5];
+  const view = { widthPx: 800, heightPx: 400 };
+  it("uses perspective bounds, actual viewport pixel dimensions, and placement scale rather than distance alone", () => {
+    const f = createNativeFrustum(perspective,matrix());
+    const near = f.projectBounds(min,max,matrix(-2),view);
+    const far = f.projectBounds(min,max,matrix(-5),view);
+    const wide = f.projectBounds(min,max,matrix(-5,3),view);
+    expect(near.visible).toBe(true);
+    expect(near.widthPx).toBeCloseTo(800/3);
+    expect(far.widthPx).toBeCloseTo(800/9);
+    expect(wide.widthPx).toBeCloseTo(800/3);
+    expect(f.projectBounds(min,max,matrix(-5), {widthPx:1600,heightPx:800}).maxDimensionPx).toBeCloseTo(far.maxDimensionPx*2);
+    const rotated=[0,1,0,0,-3,0,0,0,0,0,1,0,0,0,-5,1];
+    expect(f.projectBounds(min,max,rotated,view).widthPx).toBeCloseTo(wide.widthPx);
+    expect(()=>f.projectBounds(min,max,matrix(-5), {widthPx:0,heightPx:400})).toThrow();
+  });
+  it("rejects behind, far and side-frustum bounds, and conservatively retains intersecting near planes", () => {
+    const f = createNativeFrustum(perspective,matrix());
+    expect(f.projectBounds(min,max,matrix(2),view).visible).toBe(false);
+    expect(f.projectBounds(min,max,matrix(-11),view).visible).toBe(false);
+    const side=matrix(-5);side[12]=20;
+    expect(f.projectBounds(min,max,side,view).visible).toBe(false);
+    side[12]=5;
+    const clipped=f.projectBounds(min,max,side,view);
+    expect(clipped.visible).toBe(true);
+    expect(clipped.widthPx).toBeGreaterThan(0);
+    expect(clipped.widthPx).toBeLessThan(f.projectBounds(min,max,matrix(-5),view).widthPx);
+    expect(f.projectBounds(min,max,matrix(-1),view)).toMatchObject({visible:true,widthPx:800,heightPx:400,nearClipped:true});
+    expect(f.projectBounds([-2,-2,-2],[2,2,2],matrix(),view)).toMatchObject({visible:true,nearClipped:true});
+    expect(createNativeFrustum(matrix(),matrix(),"zero-to-one").projectBounds([0,0,-.9],[.5,.5,-.2],matrix(),view).visible).toBe(false);
+    expect(()=>f.projectBounds(max,min,matrix(),view)).toThrow();
+  });
+});
