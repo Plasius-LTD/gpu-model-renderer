@@ -10,4 +10,11 @@ export const packageBootstrap = Object.freeze({
 
 export * from "./renderer-input.js";
 export * from "./batch.js";
-export * from "./cache.js";
+export {
+  createNativeBatchCache,
+  prepareNativeGeometry,
+  type NativePlacement,
+  type NativeBatchCache,
+  type PreparedNativeGeometry,
+} from "./cache.js";
+export * from "./query.js";

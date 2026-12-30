@@ -233,3 +233,19 @@ cache.clear();
 Use stable nonnegative safe integer IDs per placement. Any different handle or matrix element triggers a complete transform. Each batch follows caller order. The optional destination must hold the whole draw and remains unchanged on validation failure. The returned view aliases that destination, so reuse it only after submission has consumed the data. Without a destination the result owns its storage.
 
 The least-recently-used cache retains up to the requested vertex count (0–1,000,000, at 48 bytes per vertex plus metadata). Draws larger than this cache still render within their separate batch budget. Geometry snapshots cost additional memory while their handles are live. Preparation validates once using a temporary identity draw. Keep the direct API for one-shot batches. Neither path eliminates renderer-side validation or GPU upload.
+
+### CPU camera selection and surface hits
+
+Use the same prepared geometry and column-major affine placement as the raster batch. Supply a projection and camera view matrix to `createNativeFrustum(projection, view)`. The default clip depth is −1 to 1. Pass `"zero-to-one"` for that clip convention. Test `intersectsBox(min, max)`, `intersectsSphere(center, radius)` or `intersectsPlacement(placement)`. Conservative sphere tests admit possible draws and can include invisible geometry.
+
+```ts
+const scene = createNativeQueryScene(
+  [{ instanceId: 12, geometry, world, side: "both", uvs }],
+  50_000,
+)
+const hit = scene.firstHit({ origin: [0, 1, 3], direction: [0, 0, -1], near: 0, far: 10 })
+```
+
+The scene snapshots transforms and optional Float32 UV pairs per position. Rebuild for changed placements. Include blockers alongside interactive surfaces. The nearest hit gives instanceId, zero-based source triangle, world distance and optional UV in the input convention. Convert to display origin once at the consumer. Misses return null. Equal distances favor insertion then triangle order. The default front side follows source winding even for reflections. Back and both are also available. Near and far must be finite, inclusive, nonnegative and ordered.
+
+Caps per scene are 65,536 placements, four million triangles and eight million UV components. An invalid or insufficient budget rejects the scene rather than dropping blockers. Query cost is linear in placements and triangles within ray-intersected bounds. Use for bounded CPU selection, not GPU depth readback, transparent texel testing or authoritative movement.
