@@ -10,6 +10,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 ## [Unreleased]
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.9.0] - 2026-12-30
+
+- **Added**
   - Native frustum projection of canonical model bounds into physical screen pixels for visual LOD selection (#50).
 
 - **Changed**
@@ -602,7 +616,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.9.0...HEAD
 [1.0.0]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.0
 [1.0.13]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.13
 [1.0.17]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.17
@@ -653,3 +667,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [0.6.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.6.0
 [0.7.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.7.0
 [0.8.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.8.0
+[0.9.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.9.0
