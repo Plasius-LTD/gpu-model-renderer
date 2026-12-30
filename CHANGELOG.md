@@ -10,6 +10,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 ## [Unreleased]
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.7.0] - 2026-12-30
+
+- **Added**
   - Reuse immutable native geometry and exact placements within a bounded vertex cache. Preserve complete float validation and support caller-owned output storage.
 
 - **Changed**
@@ -574,7 +588,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.7.0...HEAD
 [1.0.0]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.0
 [1.0.13]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.13
 [1.0.17]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.17
@@ -623,3 +637,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [0.5.1]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.5.1
 [0.5.2]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.5.2
 [0.6.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.6.0
+[0.7.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.7.0
