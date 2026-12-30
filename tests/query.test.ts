@@ -1,0 +1,132 @@
+import { describe, it, expect } from "vitest";
+import {
+  createNativeFrustum,
+  createNativeQueryScene,
+  prepareNativeGeometry,
+  type NativeQueryPlacement,
+} from "../src/index.js";
+const matrix = (z = 0, x = 1) => [
+  x,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  z,
+  1,
+];
+const positions = new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]);
+function panel(instanceId = 1, z = -4): NativeQueryPlacement {
+  return {
+    instanceId,
+    world: matrix(z),
+    geometry: prepareNativeGeometry({
+      positions,
+      indices: new Uint16Array([0, 1, 2, 2, 1, 3]),
+    }),
+    uvs: new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]),
+  };
+}
+const wall = {
+  instanceId: 2,
+  world: matrix(-2),
+  geometry: prepareNativeGeometry({ positions: positions.slice(0, 9) }),
+};
+const ray = { origin: [0, 0, 0], direction: [0, 0, -3], near: 0, far: 5 };
+describe("native placement queries", () => {
+  it("keeps a frozen UV snapshot, rejects occluded and missed sheet actions", () => {
+    const p = panel(),
+      s = createNativeQueryScene([p, wall], 3);
+    p.uvs!.fill(0);
+    (p.world as number[])[14] = 5;
+    expect(s.firstHit(ray)).toMatchObject({ instanceId: 2, distance: 2 });
+    expect(s.firstHit({ ...ray, origin: [0, 0.75, 0] })).toMatchObject({
+      instanceId: 1,
+      triangle: 1,
+      uv: [0.5, 0.875],
+    });
+    expect(
+      s.firstHit({ ...ray, origin: [0, -0.75, 0], near: 4, far: 4 }),
+    ).toMatchObject({ instanceId: 1, uv: [0.5, 0.125] });
+    expect(s.firstHit({ ...ray, far: 1 })).toBeNull();
+    expect(s.firstHit({ ...ray, origin: [2, 0, 0] })).toBeNull();
+    expect(s.firstHit({ ...ray, direction: [1, 0, 0] })).toBeNull();
+  });
+  it("resolves shared edges and ties in admission order and respects reflected sidedness", () => {
+    const p = { ...panel(), world: matrix(-4, -2) };
+    expect(
+      createNativeQueryScene([p, panel(0)], 4).firstHit(ray),
+    ).toMatchObject({ instanceId: 1, triangle: 0 });
+    const reverse = { ...ray, origin: [0, 0, -5], direction: [0, 0, 1] };
+    expect(createNativeQueryScene([p], 2).firstHit(reverse)).toBeNull();
+    for (const side of ["back", "both"] as const)
+      expect(
+        createNativeQueryScene([{ ...p, side }], 2).firstHit(reverse)?.distance,
+      ).toBe(1);
+  });
+  it("measures world distance on a rotated off-axis triangle", () => {
+    const p = {
+      ...panel(),
+      world: [0, 0, -1, 0, 0, 2, 0, 0, 3, 0, 0, 0, -2, 0, 0, 1],
+    };
+    expect(
+      createNativeQueryScene([p], 2).firstHit({ ...ray, direction: [-2, 1, 0] })
+        ?.distance,
+    ).toBeCloseTo(Math.sqrt(5));
+  });
+  it("culls boxes and spheres at inclusive boundaries with both clip conventions", () => {
+    const f = createNativeFrustum(matrix(), matrix());
+    const rounded = matrix();
+    rounded[15] = 1 + Number.EPSILON;
+    expect(
+      createNativeFrustum(matrix(), rounded).intersectsSphere([0, 0, 0], 0),
+    ).toBe(true);
+    expect(f.intersectsBox([-1, -2, -3], [1, -1, -1])).toBe(true);
+    expect(f.intersectsBox([2, 0, 0], [3, 1, 1])).toBe(false);
+    expect(f.intersectsSphere([0, 0, -2], 1)).toBe(true);
+    expect(
+      createNativeFrustum(matrix(), matrix(), "zero-to-one").intersectsSphere(
+        [0, 0, -0.1],
+        0,
+      ),
+    ).toBe(false);
+    expect(f.intersectsPlacement(panel())).toBe(false);
+    expect(
+      createNativeFrustum(matrix(), matrix(4)).intersectsPlacement(panel()),
+    ).toBe(true);
+    expect(() => f.intersectsBox([2, 0, 0], [1, 0, 0])).toThrow();
+    expect(() => f.intersectsSphere([0, 0, 0], -1)).toThrow();
+    expect(() => createNativeFrustum(matrix(), matrix(0, 0))).toThrow();
+  });
+  it("fails closed on invalid inputs or insufficient budgets", () => {
+    for (const p of [
+      { world: matrix(0, 0) },
+      { world: matrix().fill(1) },
+      { instanceId: -1 },
+      { geometry: { vertexCount: 6 } },
+      { uvs: new Float32Array(2) },
+      { uvs: new Float32Array(8).fill(NaN) },
+    ])
+      expect(() => createNativeQueryScene([{ ...panel(), ...p }], 2)).toThrow();
+    expect(() => createNativeQueryScene([panel(), wall], 2)).toThrow();
+    expect(() => createNativeQueryScene([panel(), panel()], 4)).toThrow();
+    expect(() => createNativeQueryScene([], Infinity)).toThrow();
+    const s = createNativeQueryScene([wall], 1);
+    for (const bad of [
+      { direction: [0, 0, 0] },
+      { origin: [1] },
+      { near: -1 },
+      { near: 6 },
+      { far: Infinity },
+    ])
+      expect(() => s.firstHit({ ...ray, ...bad })).toThrow();
+  });
+});

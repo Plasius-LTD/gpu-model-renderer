@@ -10,7 +10,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 ## [Unreleased]
 
 - **Added**
-  - (placeholder)
+  - Add native frustum culling and bounded first-hit triangle queries with optional UVs (#47).
 
 - **Changed**
   - (placeholder)

@@ -154,3 +154,10 @@ export function createNativeBatchCache(
     },
   };
 }
+
+// Internal read-only access for query preparation. Never expose buffers at the package root.
+export function snapshotOf(handle: PreparedNativeGeometry) {
+  const snapshot = sources.get(handle);
+  if (!snapshot) throw new RangeError("Unknown prepared surface");
+  return snapshot.source;
+}
