@@ -10,3 +10,4 @@
 - [ADR-0008: Node Morph Animation Core Alignment](./adr-0008-node-morph-animation-core-alignment.md)
 - [ADR-0009: Empty Animation Core Alignment](./adr-0009-empty-animation-core-alignment.md)
 - [ADR-0010 native-raster-batches](./adr-0010-native-raster-batches.md)
+- [ADR-0011 Native placement cache](./adr-0011-native-placement-cache.md)

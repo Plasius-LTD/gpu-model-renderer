@@ -209,3 +209,27 @@ use npm trusted publishing.
 Use `batchNativeSurfaces([{ positions, normals, colors, indices, world }], 600000)` from the package root to create the native renderer's interleaved Float32Array. Supply already admitted triangle data. Positions and optional normals are packed Float32 XYZ. Optional colors are Float32 RGB or RGBA with alpha ignored. Without colors, set a three-component tint or use white. Without normals, vertices default to world up. Optional indices are Uint16 or Uint32. Supply a nonsingular column-major affine 4×4 world matrix. Negative determinant reverses winding. Normals use the normalized inverse transpose.
 
 The caller chooses visible instances and an integer vertex budget up to 1,000,000. The result has 12 floats per vertex (world XYZ, normal XYZ, RGB, 0.9, 0, 0). Empty input returns an empty array. Invalid shapes, out-of-range indices, nonfinite output and budget overflow throw before a batch is returned. Sources stay unchanged. Cache static batches when possible. The function allocates an exact output per call and does not own a GPU device, culling, asset decoding or streaming.
+
+### Reuse unchanged placements
+
+For repeated frames call `prepareNativeGeometry({positions, normals, colors, indices})` **once** per immutable asset or pose. The handle snapshots input arrays and tint. Replace the handle after geometry or material changes. Keep handles local to the package instance. This CPU-only adapter does not read files or choose LODs.
+
+```ts
+import { createNativeBatchCache, prepareNativeGeometry } from "@plasius/gpu-model-renderer";
+
+const geometry = prepareNativeGeometry({
+  positions: new Float32Array([0,0,0, 1,0,0, 0,1,0]),
+});
+const cache = createNativeBatchCache(60_000);
+const world = [1,0,0,0, 0,1,0,0, 0,0,1,0, 4,0,2,1];
+const visible = [{ geometry, instanceId: 7, world }];
+const storage = new Float32Array(36);
+cache.batch(visible, 3, storage);
+const frame = cache.batch(visible, 3, storage);
+console.log(frame.reusedVertices); // 3
+cache.clear();
+```
+
+Use stable nonnegative safe integer IDs per placement. Any different handle or matrix element triggers a complete transform. Each batch follows caller order. The optional destination must hold the whole draw and remains unchanged on validation failure. The returned view aliases that destination, so reuse it only after submission has consumed the data. Without a destination the result owns its storage.
+
+The least-recently-used cache retains up to the requested vertex count (0–1,000,000, at 48 bytes per vertex plus metadata). Draws larger than this cache still render within their separate batch budget. Geometry snapshots cost additional memory while their handles are live. Preparation validates once using a temporary identity draw. Keep the direct API for one-shot batches. Neither path eliminates renderer-side validation or GPU upload.

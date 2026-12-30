@@ -134,6 +134,10 @@ export function batchNativeSurfaces(
   const out = new Float32Array(count * 12);
   let offset = 0;
   for (const surface of surfaces) offset = append(out, offset, surface);
-  requireValid(offset === out.length && out.every(Number.isFinite));
+  requireValid(offset === out.length);
+  // Validate the rounded Float32 values, including overflow during conversion.
+  for (let i = 0; i < offset; i++) {
+    requireValid(Number.isFinite(out[i]));
+  }
   return out;
 }
