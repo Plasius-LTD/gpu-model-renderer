@@ -88,12 +88,25 @@ export interface NativeFrustum {
   intersectsBox(min: Matrix, max: Matrix): boolean;
   intersectsPlacement(placement: NativePlacement): boolean;
 }
+/** The physical drawing-buffer viewport, not CSS dimensions. */
+export interface NativePixelViewport { readonly widthPx: number; readonly heightPx: number; }
+export interface NativeProjectedBounds {
+  readonly visible: boolean;
+  readonly widthPx: number;
+  readonly heightPx: number;
+  readonly maxDimensionPx: number;
+  readonly nearClipped: boolean;
+}
+export interface NativeScreenFrustum extends NativeFrustum {
+  /** Visual LOD footprint of authoritative local bounds under the world transform. */
+  projectBounds(min: Matrix, max: Matrix, world: Matrix, viewport: NativePixelViewport): NativeProjectedBounds;
+}
 /** Column-major projection × view, with explicit clip depth convention. */
 export function createNativeFrustum(
   projection: Matrix,
   view: Matrix,
   depth: "negative-one-to-one" | "zero-to-one" = "negative-one-to-one",
-): NativeFrustum {
+): NativeScreenFrustum {
   validate(projection, 16);
   validate(view, 16);
   check(
@@ -145,6 +158,36 @@ export function createNativeFrustum(
   }
   return {
     intersectsSphere,
+    projectBounds(min, max, world, viewport) {
+      validate(min, 3); validate(max, 3); frame(world);
+      check(min.every((v,k) => v <= max[k]!));
+      const { widthPx, heightPx } = viewport;
+      check([widthPx,heightPx].every((v)=>Number.isSafeInteger(v)&&v>0&&v<=32768));
+      // Evaluate all eight corners of the transformed authoritative bounds.
+      // Linear homogeneous plane tests reject only when every corner is outside.
+      const corners: number[][] = [];
+      for (const x of [min[0]!,max[0]!]) for (const y of [min[1]!,max[1]!]) for (const z of [min[2]!,max[2]!]) {
+        const w = [0,1,2].map(i=>world[i]!*x+world[i+4]!*y+world[i+8]!*z+world[i+12]!);
+        const clip = rows.map(row=>row[0]!*w[0]!+row[1]!*w[1]!+row[2]!*w[2]!+row[3]!);
+        check(clip.every(Number.isFinite));
+        corners.push(clip);
+      }
+      const near = (c: number[])=>depth==="zero-to-one"?c[2]!:c[3]!+c[2]!;
+      const outside = [
+        (c:number[])=>c[3]!+c[0]!, (c:number[])=>c[3]!-c[0]!,
+        (c:number[])=>c[3]!+c[1]!, (c:number[])=>c[3]!-c[1]!,
+        near, (c:number[])=>c[3]!-c[2]!,
+      ].some(plane=>corners.every(c=>plane(c)<0));
+      if (outside || corners.every(c=>c[3]!<=0)) return {visible:false,widthPx:0,heightPx:0,maxDimensionPx:0,nearClipped:false};
+      // Crossing the near plane / eye is intentionally overestimated rather
+      // than underestimating the footprint with an unsafe perspective divide.
+      if (corners.some(c=>near(c)<0||c[3]!<=0)) return {visible:true,widthPx,heightPx,maxDimensionPx:Math.max(widthPx,heightPx),nearClipped:true};
+      const xx=corners.map(c=>c[0]!/c[3]!), yy=corners.map(c=>c[1]!/c[3]!);
+      const clamp=(v:number)=>Math.max(-1,Math.min(1,v));
+      const w=(clamp(Math.max(...xx))-clamp(Math.min(...xx)))*widthPx/2;
+      const h=(clamp(Math.max(...yy))-clamp(Math.min(...yy)))*heightPx/2;
+      return {visible:true,widthPx:w,heightPx:h,maxDimensionPx:Math.max(w,h),nearClipped:false};
+    },
     intersectsBox(min, max) {
       validate(min, 3);
       validate(max, 3);
