@@ -203,3 +203,9 @@ the prepared SHA is the exact `main` head after successful push-triggered CI.
 The completed `0.1.0` bootstrap path has been removed; subsequent releases must
 use npm trusted publishing.
 <!-- END PLASIUS RELEASE INTEGRITY -->
+
+### Native raster batches
+
+Use `batchNativeSurfaces([{ positions, normals, colors, indices, world }], 600000)` from the package root to create the native renderer's interleaved Float32Array. Supply already admitted triangle data. Positions and optional normals are packed Float32 XYZ. Optional colors are Float32 RGB or RGBA with alpha ignored. Without colors, set a three-component tint or use white. Without normals, vertices default to world up. Optional indices are Uint16 or Uint32. Supply a nonsingular column-major affine 4×4 world matrix. Negative determinant reverses winding. Normals use the normalized inverse transpose.
+
+The caller chooses visible instances and an integer vertex budget up to 1,000,000. The result has 12 floats per vertex (world XYZ, normal XYZ, RGB, 0.9, 0, 0). Empty input returns an empty array. Invalid shapes, out-of-range indices, nonfinite output and budget overflow throw before a batch is returned. Sources stay unchanged. Cache static batches when possible. The function allocates an exact output per call and does not own a GPU device, culling, asset decoding or streaming.

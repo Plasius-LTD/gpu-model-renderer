@@ -9,3 +9,4 @@ export const packageBootstrap = Object.freeze({
 } as const);
 
 export * from "./renderer-input.js";
+export * from "./batch.js";

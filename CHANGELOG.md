@@ -10,7 +10,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 ## [Unreleased]
 
 - **Added**
-  - (placeholder)
+  - Assemble native raster batches from admitted model surfaces. A caller budget bounds allocation. Returning owned storage prevents partial submissions and leaves device lifetime, visibility and streaming with their owners.
 
 - **Changed**
   - (placeholder)
