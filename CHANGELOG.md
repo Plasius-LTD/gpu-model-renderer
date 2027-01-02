@@ -16,6 +16,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.9.2] - 2027-01-02
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Reuse matching native draw snapshots scheduled later in oversized frames instead of evicting and retranslating them before use, without increasing the retained LRU vertex budget (#56).
 
 - **Security**
@@ -630,7 +644,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.9.2...HEAD
 [1.0.0]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.0
 [1.0.13]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.13
 [1.0.17]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.17
@@ -683,3 +697,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [0.8.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.8.0
 [0.9.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.9.0
 [0.9.1]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.9.1
+[0.9.2]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.9.2
