@@ -16,6 +16,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.9.1] - 2027-01-02
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Validate native frustum rank with scaled partial pivoting so valid near-cardinal camera matrices retain culling and pixel footprint while numerically degenerate inputs remain rejected (#53).
 
 - **Security**
@@ -616,7 +630,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/gpu-model-renderer/compare/v0.9.1...HEAD
 [1.0.0]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.0
 [1.0.13]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.13
 [1.0.17]: https://github.com/Plasius-LTD/schema/releases/tag/v1.0.17
@@ -668,3 +682,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [0.7.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.7.0
 [0.8.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.8.0
 [0.9.0]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.9.0
+[0.9.1]: https://github.com/Plasius-LTD/gpu-model-renderer/releases/tag/v0.9.1
