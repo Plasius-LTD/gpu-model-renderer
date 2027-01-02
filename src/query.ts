@@ -125,18 +125,28 @@ export function createNativeFrustum(
         projection[r + 12]! * view[c + 3]!,
     ),
   );
-  // Reject rank deficient projections, including duplicate clip planes.
-  const rank = rows.map((row) => row.slice());
+  // Reject numerically rank-deficient clip matrices without using a tiny
+  // near-cardinal cosine as a pivot. Normalize each row before choosing the
+  // largest remaining pivot; elimination factors stay bounded by one. The
+  // original projection × view rows remain untouched for clip geometry.
+  const rank = rows.map((row) => {
+    const scale = Math.max(...row.map(Math.abs));
+    check(Number.isFinite(scale) && scale > 0);
+    return row.map((value) => value / scale);
+  });
+  const rankTolerance = 32 * Number.EPSILON;
   for (let i = 0; i < 4; i++) {
-    const j = rank.findIndex((row, k) => k >= i && row[i] !== 0);
-    check(j >= 0);
+    let j = i;
+    for (let k = i + 1; k < 4; k++)
+      if (Math.abs(rank[k]![i]!) > Math.abs(rank[j]![i]!)) j = k;
     const pivot = rank[j]!;
+    check(Math.abs(pivot[i]!) > rankTolerance);
     rank[j] = rank[i]!;
     rank[i] = pivot;
     for (let k = i + 1; k < 4; k++) {
-      const row = rank[k]!,
-        factor = row[i]! / pivot[i]!;
-      for (let l = i; l < 4; l++) row[l] = row[l]! - factor * pivot[l]!;
+      const row = rank[k]!, factor = row[i]! / pivot[i]!;
+      for (let l = i + 1; l < 4; l++) row[l] = row[l]! - factor * pivot[l]!;
+      row[i] = 0;
     }
   }
   const planes = rows.slice(0, 3).flatMap((row, k) =>

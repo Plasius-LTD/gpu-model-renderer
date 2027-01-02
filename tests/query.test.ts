@@ -149,6 +149,50 @@ describe("native projected model footprint", () => {
     expect(f.projectBounds(min,max,rotated,view).widthPx).toBeCloseTo(wide.widthPx);
     expect(()=>f.projectBounds(min,max,matrix(-5), {widthPx:0,heightPx:400})).toThrow();
   });
+  it("retains a real near-cardinal Hearthward rigid camera and rejects degenerate clip matrices", () => {
+    // Exact Float32 uniform matrices from the physical renderer at x=-14.375m,
+    // yaw=-pi/2. A valid tiny cosine must never be the first elimination pivot.
+    const projection = Float32Array.from([
+      .8925924897193909,0,0,0,0,1.4281480312347412,0,0,
+      0,0,-1.0000200271606445,-1,0,0,-.02000020071864128,0,
+    ]);
+    const actual = Float32Array.from([
+      6.245004513516506e-17,0,-1,0,0,1,0,0,1,0,6.245004513516506e-17,0,
+      .02431814931333065,-1.628997564315796,-14.375350952148438,1,
+    ]);
+    const eye = [-14.375350952148438,1.628997564315796,-.02431814931333065];
+    for (const cosine of [actual[0]!,0,-actual[0]!,1e-12,-1e-12]) {
+      const rigid = actual.slice(); rigid[0] = cosine; rigid[10] = cosine;
+      const frustum = createNativeFrustum(projection,rigid);
+      expect(frustum.intersectsSphere([eye[0]!+5,eye[1]!,eye[2]!],.1)).toBe(true);
+      expect(frustum.intersectsSphere([eye[0]!-5,eye[1]!,eye[2]!],.1)).toBe(false);
+      expect(frustum.intersectsSphere([eye[0]!+5,eye[1]!,eye[2]!+20],.1)).toBe(false);
+      const world = matrix();world[12]=eye[0]!+5;world[13]=eye[1]!;world[14]=eye[2]!;
+      const footprint=frustum.projectBounds(min,max,world,view);
+      expect(footprint.visible).toBe(true);expect(footprint.widthPx).toBeGreaterThan(0);
+      expect(footprint.widthPx).toBeLessThan(view.widthPx);
+    }
+    const duplicate=matrix();duplicate[0]=1;duplicate[1]=1;duplicate[4]=1;duplicate[5]=1;
+    expect(()=>createNativeFrustum(duplicate,matrix())).toThrow();
+    const illConditioned=duplicate.slice();illConditioned[5]=1+Number.EPSILON;
+    expect(()=>createNativeFrustum(illConditioned,matrix())).toThrow();
+    // Uniform global projection scaling represents the same clip volume.
+    for(const scale of [1e-20,1e20]) {
+      const rescaled=Array.from(projection,v=>v*scale);
+      expect(createNativeFrustum(rescaled,actual).intersectsSphere([eye[0]!+5,eye[1]!,eye[2]!],.1)).toBe(true);
+    }
+  });
+  it("keeps all cardinal directions stable at actual outer-world travel coordinates", () => {
+    const eye = [4996,84.5,-3640];
+    const projection = Float32Array.from([.89,0,0,0,0,1.428,0,0,0,0,-1.00002,-1,0,0,-.02,0]);
+    for (const yaw of [0,Math.PI/2,Math.PI,-Math.PI/2,Math.PI/2+1e-9,-Math.PI/2-1e-9]) {
+      const c=Math.cos(yaw),s=Math.sin(yaw);
+      const rigid=Float32Array.from([c,0,s,0,0,1,0,0,-s,0,c,0,-c*eye[0]!+s*eye[2]!,-eye[1]!,-s*eye[0]!-c*eye[2]!,1]);
+      const f=createNativeFrustum(projection,rigid);
+      expect(f.intersectsSphere([eye[0]!-10*s,eye[1]!,eye[2]!-10*c],.5)).toBe(true);
+      expect(f.intersectsSphere([eye[0]!+10*s,eye[1]!,eye[2]!+10*c],.5)).toBe(false);
+    }
+  });
   it("rejects behind, far and side-frustum bounds, and conservatively retains intersecting near planes", () => {
     const f = createNativeFrustum(perspective,matrix());
     expect(f.projectBounds(min,max,matrix(2),view).visible).toBe(false);
