@@ -1,0 +1,89 @@
+diff --git a/frontend/src/pages/hearthward/voxel-models.ts b/frontend/src/pages/hearthward/voxel-models.ts
+index 13aa7227..150977f9 100644
+--- a/frontend/src/pages/hearthward/voxel-models.ts
++++ b/frontend/src/pages/hearthward/voxel-models.ts
+@@ -145,6 +145,7 @@ export async function loadDistrictModels(signal: AbortSignal) {
+       reaction?: {x:number;z:number;result:string},
+       surface?:Surface,
+     ) {
++      const profileStart=performance.now(); let projectionMs=0,count=0;
+       const casters: { distanceSquared: number; placement: NativePlacement }[] = [];
+       const projections: VisualLodPlacement[] = [];
+       const candidates = new Map<string, { key: Key; placement: NativePlacement; distanceSquared:number; woodland?:WoodlandPlacement;home?:ReachHomePlacement }>();
+@@ -152,7 +153,7 @@ export async function loadDistrictModels(signal: AbortSignal) {
+         const distanceSquared = (eye[0] - x) ** 2 + (eye[2] - z) ** 2;
+         if (!woodland&&!home&&distanceSquared > 39 ** 2) return;
+         const { geometry, bounds, tiers } = originals.get(key)!;
+-        const screen = frustum.projectBounds(bounds.minimum, bounds.maximum, world, viewport);
++        const started=performance.now(); const screen = frustum.projectBounds(bounds.minimum, bounds.maximum, world, viewport); projectionMs+=performance.now()-started; count++;
+         if (!screen.visible) {
+           // Keep a local ring around the player for shadows from behind the eye.
+           // Never request detail or add a pick target for these coarse casters.
+@@ -164,7 +165,7 @@ export async function loadDistrictModels(signal: AbortSignal) {
+         projections.push({ ...tiers, id, pixels: screen.maxDimensionPx, priority:importance, visible: true });
+         candidates.set(id, { key, placement: { world, instanceId, geometry },distanceSquared,woodland,home });
+       }
+-      const time = performance.now();
++      const time = (globalThis as unknown as {profileTime?:number}).profileTime??performance.now();
+       residents.forEach((poses, i) => {
+         const ref = catalogue[poses[0].key] as (typeof catalogue)['Knight-Idle-0'];
+         add(
+@@ -214,6 +215,7 @@ export async function loadDistrictModels(signal: AbortSignal) {
+       for(const home of reachHomeWindow(eye[0],eye[2])){
+         add({key:home.key,x:home.x,z:home.z,world:reachHomeWorld(home,reachHeight(home.x,home.z)).world},home.instanceId,0,undefined,home);
+       }
++      const candidateEnd=performance.now();
+       const budget = destination.length / 12;
+       const plan = planVisualLods(projections, budget, previous);
+       if (plan.omitted.some(id=>{const p=candidates.get(id);return (!p?.woodland&&!p?.home)||p.distanceSquared<=39**2;}))
+@@ -251,7 +253,12 @@ export async function loadDistrictModels(signal: AbortSignal) {
+         visual.push(placement);
+         remaining -= placement.geometry.vertexCount;
+       }
++      const batchStart=performance.now();
+       const draw = cache.batch(visual, budget, destination);
++      (globalThis as unknown as {profile?:unknown[]}).profile?.push({candidate: candidateEnd-profileStart, projectionMs,count,lod:batchStart-candidateEnd,batch:performance.now()-batchStart,total:performance.now()-profileStart,visible:visual.length,vertices:draw.vertices.length/12,reused:draw.reusedVertices});
++      (globalThis as unknown as {profileVertices?:Float32Array;profileQuery?:number[];profileDetailIdle?:()=>Promise<unknown>}).profileVertices=draw.vertices;
++      (globalThis as unknown as {profileQuery?:number[]}).profileQuery=query.map(p=>p.instanceId);
++      (globalThis as unknown as {profileDetailIdle?:()=>Promise<unknown>}).profileDetailIdle=detail.idle;
+       return { length: draw.vertices.length, query, visibleVertices };
+     },
+     dispose() {
+diff --git a/frontend/profile-model.html b/frontend/profile-model.html
+new file mode 100644
+index 00000000..f8ecb8cc
+--- /dev/null
++++ b/frontend/profile-model.html
+@@ -0,0 +1 @@
++<!doctype html><html><body><canvas width="1280" height="720" style="width:1280px;height:720px"></canvas><pre>PENDING</pre><script type="module" src="/profile-model.mjs"></script></body></html>
+diff --git a/frontend/profile-model.mjs b/frontend/profile-model.mjs
+new file mode 100644
+index 00000000..f7961bb1
+--- /dev/null
++++ b/frontend/profile-model.mjs
+@@ -0,0 +1,13 @@
++import {createHearthwardWorld} from './src/pages/hearthward/world-session.ts';
++import {openDistrictView} from './src/pages/hearthward/world-view.ts';
++(async()=>{
++ const seed=createHearthwardWorld(null), checkpoint=seed.checkpoint();seed.dispose();
++ const player=location.search.includes('outer')?{x:116,z:0}:{x:0,z:2.8};
++ const world=createHearthwardWorld({...checkpoint,stateJson:JSON.stringify({...JSON.parse(checkpoint.stateJson),...player})});
++ const life=new AbortController(),canvas=document.querySelector('canvas'),adapter=await navigator.gpu.requestAdapter();
++ let deferred;const view=await openDistrictView(canvas,life.signal,()=>deferred?.reject(Error('native scene unavailable')),undefined,{committed(){deferred?.resolve()},lost(){}});
++ try {await view.presentFirstFrame(world.state(),{yaw:.13,pitch:0}); const timing=[],hashes=[],queries=[];globalThis.profile=[]; await globalThis.profileDetailIdle?.();
++ for(let i=0;i<48;i++) {globalThis.profileTime=i*100;const t=performance.now();deferred=Promise.withResolvers();if(!view.draw(world.state(),{yaw:.13+i*.091,pitch:0}))throw Error('native draw refused');await deferred.promise;timing.push(performance.now()-t);hashes.push(Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",globalThis.profileVertices)),v=>v.toString(16).padStart(2,"0")).join(""));queries.push(globalThis.profileQuery);await globalThis.profileDetailIdle?.();await new Promise(r=>setTimeout(r,5));}
++ document.querySelector('pre').textContent=JSON.stringify({adapter:adapter.info.vendor,architecture:adapter.info.architecture,fallback:adapter.info.isFallbackAdapter,profile:globalThis.profile,timing,hashes,queries});
++ }finally{life.abort();view.dispose();world.dispose();}
++})().catch(e=>document.querySelector('pre').textContent='ERROR '+String(e?.stack??e));
+diff --git a/profile-model-run.mjs b/profile-model-run.mjs
+new file mode 100644
+index 00000000..4170ffbc
+--- /dev/null
++++ b/profile-model-run.mjs
+@@ -0,0 +1,6 @@
++import {createServer} from 'vite';import {chromium} from 'playwright';import {writeFileSync} from 'node:fs';
++const server=await createServer({root:process.cwd()+'/frontend',mode:'qualification',resolve:{alias:[{find:'@plasius/gpu-model-renderer',replacement:process.argv[4]}]},optimizeDeps:{exclude:['@plasius/gpu-model-renderer']},server:{host:'127.0.0.1',port:0,hmr:false,strictPort:true}});await server.listen();const origin='http://127.0.0.1:'+server.httpServer.address().port;
++const browser=await chromium.launch({executablePath:process.argv[2],headless:true,args:['--enable-unsafe-webgpu','--use-angle=metal','--disable-dev-shm-usage','--no-sandbox','--disable-background-networking']});
++try{const page=await browser.newPage({viewport:{width:1280,height:720}});let external=0;page.on('pageerror',e=>console.error(e));page.on('console',m=>{if(m.type()==='error')console.error(m.text())});await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():(external++,r.abort()));
++ for(const route of ['', '?outer']) {await page.goto(origin+'/profile-model.html'+route);await page.waitForFunction(()=>document.querySelector('pre')?.textContent!=='PENDING',undefined,{timeout:120000});const raw=await page.locator('pre').textContent();if(raw.startsWith('ERROR'))throw Error(raw); const result=JSON.parse(raw);result.external=external;writeFileSync(process.argv[3]+(route?'outer':'district')+'.json',JSON.stringify(result));console.log(route,result.profile.length,result.adapter,result.fallback);}
++ }finally{await browser.close();await server.close();}
