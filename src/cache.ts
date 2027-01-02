@@ -108,6 +108,24 @@ export function createNativeBatchCache(
           (destination instanceof Float32Array &&
             destination.length >= total * 12),
       );
+      // A large frame can evict its own later hits before they are drawn.
+      // Reserve only matching first uses, not the entire previous cache. These
+      // arrays will be included in the frame's existing draw memory anyway.
+      // The retained cache still applies its original per-instance LRU bound.
+      const pending = new Map<number, Entry>();
+      const seen = new Set<number>();
+      for (const { geometry, instanceId, world } of placements) {
+        if (seen.has(instanceId)) continue;
+        seen.add(instanceId);
+        const entry = entries.get(instanceId);
+        if (
+          entry &&
+          entry.key === sources.get(geometry)!.key &&
+          entry.matrix.every((v, i) => Object.is(v, world[i]))
+        ) {
+          pending.set(instanceId, entry);
+        }
+      }
       // Resolve every draw before touching caller storage, even if the final matrix is singular.
       let reusedVertices = 0;
       const draws: Float32Array[] = [];
@@ -118,6 +136,8 @@ export function createNativeBatchCache(
           entries.delete(instanceId);
           retained -= entry.data.length / 12;
         }
+        entry ??= pending.get(instanceId);
+        pending.delete(instanceId);
         if (
           entry &&
           entry.key === key &&

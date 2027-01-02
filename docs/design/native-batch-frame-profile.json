@@ -1,0 +1,1059 @@
+{
+  "qualification": "local same-game actual physical Apple Metal M2 Max 32GB MacBook Pro, not Mac mini, no GPU frame-rate acceptance claim",
+  "siteHead": "628dcb255c42e365fffe4ccada693553c5466c11",
+  "rendererOfficialSource": "1f3d2e4feed3221cc6b5c7801f3d3b5236c5421f",
+  "officialArchiveSha256": "92dc574a2f884685ba9c20ae7874eaf4c96f6a168fc880d464642401dac6bcdb",
+  "officialModuleSha256": "30f0e40d40241bba2911703c3352507785fa28dce86005d89dd3efe7b4c440c5",
+  "candidateModuleSha256": "8a9835f1babd7316dda973c75574223d7f1ef070be53d7916a92de17c6171875",
+  "profilePatchSha256": "8ab8b7fdd2c1ebd6fa027258a98e838b355cc60c732ce7db7010457eeab8d824",
+  "sampleCount": 48,
+  "vertexCacheBudget": 400000,
+  "viewport": [
+    1280,
+    720,
+    1
+  ],
+  "positions": {
+    "district": {
+      "eyeStartXZ": [
+        0,
+        2.8
+      ],
+      "nativeAdapter": "apple",
+      "architecture": "metal-3",
+      "fallback": false,
+      "externalRequests": 0,
+      "allFrameVertexHashesEqual": true,
+      "allQueryIdsEqual": true,
+      "frames": [
+        {
+          "heading": 0.13,
+          "modelVertexSha256": "f28e59e058d6bf6b6e3795cf113042868f163b485c8c1c02095be968f463b2fe",
+          "queryIdsSha256": "c0ef78299e176cf7a3f8988bb4477a71789f329d3eb8ea7dee7d3cb4b314ce1a",
+          "submittedVertices": 220794,
+          "officialReusedVertices": 116388,
+          "candidateReusedVertices": 116388,
+          "officialBatchMs": 5.7,
+          "candidateBatchMs": 5.5
+        },
+        {
+          "heading": 0.221,
+          "modelVertexSha256": "922c5caf9c2031b4bf57570533fb3983de6263a6efb223d390c0beb35a60eced",
+          "queryIdsSha256": "dd09a487d3ac5aac52a9be791e3c687530dc77a9749f588e264199140dff1305",
+          "submittedVertices": 201846,
+          "officialReusedVertices": 187656,
+          "candidateReusedVertices": 187656,
+          "officialBatchMs": 1.2,
+          "candidateBatchMs": 1.4
+        },
+        {
+          "heading": 0.312,
+          "modelVertexSha256": "56811681caad21fcbe428746f247016195b70eb2fbddf0b566f2589033dabd1e",
+          "queryIdsSha256": "ba7d4c1351b1e83988c1e008dd39f3b512d81143944a0e04668ebaf9f69f7028",
+          "submittedVertices": 197556,
+          "officialReusedVertices": 110298,
+          "candidateReusedVertices": 110298,
+          "officialBatchMs": 4.2,
+          "candidateBatchMs": 4.4
+        },
+        {
+          "heading": 0.403,
+          "modelVertexSha256": "581e1a86fd05aa8fda30bcc78e287e7c2980614a63d86649107cfa8478390dfd",
+          "queryIdsSha256": "2623596007c9a348d5661f622e08de04573fd84a6fbec7fd6663d3c5bfc73fbe",
+          "submittedVertices": 198744,
+          "officialReusedVertices": 106188,
+          "candidateReusedVertices": 106188,
+          "officialBatchMs": 4.5,
+          "candidateBatchMs": 4.7
+        },
+        {
+          "heading": 0.494,
+          "modelVertexSha256": "830ca52074b7bfff55d288efd2b8bb07e58c19e6cec27aab793895765284fcb1",
+          "queryIdsSha256": "ad9dfc5affaccb5f8933160ef9c2effdfb0752b50606bce06eb461a0a76a5f14",
+          "submittedVertices": 202152,
+          "officialReusedVertices": 185736,
+          "candidateReusedVertices": 185736,
+          "officialBatchMs": 1.5,
+          "candidateBatchMs": 1.3
+        },
+        {
+          "heading": 0.585,
+          "modelVertexSha256": "4f25282930171015cf1f073d6c130f843337f886e3d20bf0bf8b34edac969edf",
+          "queryIdsSha256": "1b3630fa283b5c1a23b688c801af3721ffca2c12cd8d73d6df3799ebf62baa2c",
+          "submittedVertices": 185820,
+          "officialReusedVertices": 100836,
+          "candidateReusedVertices": 100836,
+          "officialBatchMs": 4.3,
+          "candidateBatchMs": 4.3
+        },
+        {
+          "heading": 0.676,
+          "modelVertexSha256": "e5d05db92679d3694b6839ddf737d8d44c536c741cd9ae8a70f8946ecc0aa03d",
+          "queryIdsSha256": "a6e295086e85f09cde5eb54bc7ffbbc20ede538ee09525d0903cdf7aead44f0a",
+          "submittedVertices": 183900,
+          "officialReusedVertices": 99240,
+          "candidateReusedVertices": 99240,
+          "officialBatchMs": 4.2,
+          "candidateBatchMs": 4.2
+        },
+        {
+          "heading": 0.767,
+          "modelVertexSha256": "c32355b8920395c96cb247d01b99eccac986fdec40c543db49deb3484c6437ad",
+          "queryIdsSha256": "5e5d9fd97be19909cc8f7ff7b2958d1f9c619568abc7e9af3ce4c0869abd43f5",
+          "submittedVertices": 185172,
+          "officialReusedVertices": 86040,
+          "candidateReusedVertices": 86040,
+          "officialBatchMs": 4.8,
+          "candidateBatchMs": 4.7
+        },
+        {
+          "heading": 0.858,
+          "modelVertexSha256": "627a0edd936be6ef7b3c1bfaf246d37c91be17073e106993b5d8a2602f1d6b73",
+          "queryIdsSha256": "226e21d27b37b72ffd6aa8bcffbce2a1a107d9438ba69aa40d98cb590ff444f3",
+          "submittedVertices": 184182,
+          "officialReusedVertices": 183198,
+          "candidateReusedVertices": 183198,
+          "officialBatchMs": 0.8,
+          "candidateBatchMs": 0.6
+        },
+        {
+          "heading": 0.949,
+          "modelVertexSha256": "38718966a74b5220d0ae1e104fbc3bff548189f3b28d3c5834ea52f48298137a",
+          "queryIdsSha256": "1cd760a301a590796441872a9f401fc63285a959f62f67a52fd85e5caf65a6a2",
+          "submittedVertices": 184338,
+          "officialReusedVertices": 100662,
+          "candidateReusedVertices": 100662,
+          "officialBatchMs": 4.2,
+          "candidateBatchMs": 4.2
+        },
+        {
+          "heading": 1.04,
+          "modelVertexSha256": "bc8d926a1a3460c1aee28b32a5d75517ead2b8bb05e38fe022283d5192705566",
+          "queryIdsSha256": "fa5f069c9273755a1ce3d8aee771ae5eaedfc526deb789250bc2bd664c07befd",
+          "submittedVertices": 182238,
+          "officialReusedVertices": 97938,
+          "candidateReusedVertices": 97938,
+          "officialBatchMs": 4.1,
+          "candidateBatchMs": 4
+        },
+        {
+          "heading": 1.131,
+          "modelVertexSha256": "18fc4bcfc2504e6ea43e32a5e1656b26027b505074d62ddfbc65f3f9dfddf52b",
+          "queryIdsSha256": "68aafae4dbf0df43fd802f5878017be81982fd7caf9f4dc9b4ebd0671039732e",
+          "submittedVertices": 188688,
+          "officialReusedVertices": 104802,
+          "candidateReusedVertices": 104802,
+          "officialBatchMs": 4.4,
+          "candidateBatchMs": 4
+        },
+        {
+          "heading": 1.222,
+          "modelVertexSha256": "23914746c16698b184d0e48daa6cf3e50875c1bbd4a3d4a18e6b3af2b001fad5",
+          "queryIdsSha256": "8e91cccc731b6747250cbc264b7b5d289ef07e9d970c41dccd22318d456387aa",
+          "submittedVertices": 195096,
+          "officialReusedVertices": 183168,
+          "candidateReusedVertices": 183168,
+          "officialBatchMs": 1.2,
+          "candidateBatchMs": 1
+        },
+        {
+          "heading": 1.313,
+          "modelVertexSha256": "e21919733f6e978f687d9581095ac52ebd09fe0beb6cb69ff532ea94dd381aea",
+          "queryIdsSha256": "00243b9f6807ae20a0571d0046d46975e34aca2f25e0936f86a15fc972c9f645",
+          "submittedVertices": 194250,
+          "officialReusedVertices": 113136,
+          "candidateReusedVertices": 113136,
+          "officialBatchMs": 4.1,
+          "candidateBatchMs": 3.8
+        },
+        {
+          "heading": 1.404,
+          "modelVertexSha256": "0f14e6edbbdef9d45d3318a399a1ebeaf7a765cebb1719d2baaf583441da87c5",
+          "queryIdsSha256": "95a8e3c9b93a5e407348375baf9938044cd3d60e7277b080450d2c80618e3f9b",
+          "submittedVertices": 189330,
+          "officialReusedVertices": 94050,
+          "candidateReusedVertices": 94050,
+          "officialBatchMs": 4.5,
+          "candidateBatchMs": 4.7
+        },
+        {
+          "heading": 1.495,
+          "modelVertexSha256": "94511a96fd4f476ca8cdaead1336bcf44c4695ea893755db423cc01a3528aa16",
+          "queryIdsSha256": "794243637050126b3b0afc62fdb19048268a9e414305bc7d95e1cbb7fea4a7a1",
+          "submittedVertices": 205302,
+          "officialReusedVertices": 109392,
+          "candidateReusedVertices": 109392,
+          "officialBatchMs": 4.9,
+          "candidateBatchMs": 4.6
+        },
+        {
+          "heading": 1.586,
+          "modelVertexSha256": "b75c5d06c093f8ce06e64dd3a6d80e1cc011d26ec475cdacdb95bba250ce744a",
+          "queryIdsSha256": "0a04bfd711baa9d98f4478963fda6a21f007325bb005a879b874f25ba2f63bc0",
+          "submittedVertices": 204672,
+          "officialReusedVertices": 198420,
+          "candidateReusedVertices": 198420,
+          "officialBatchMs": 0.8,
+          "candidateBatchMs": 1.1
+        },
+        {
+          "heading": 1.677,
+          "modelVertexSha256": "d69c0fcd8bec888a1ad898c0e6b50f3beb0c6f656b4ea5b4b96d65bebbaf1a1d",
+          "queryIdsSha256": "8e2ec769f16ed68495a524d21c3f203f2d6e3ca0abff24729391430f37c1d50e",
+          "submittedVertices": 209796,
+          "officialReusedVertices": 106092,
+          "candidateReusedVertices": 106092,
+          "officialBatchMs": 5,
+          "candidateBatchMs": 5.2
+        },
+        {
+          "heading": 1.768,
+          "modelVertexSha256": "51c912cb9e6be38f0a0ea2503dafd764378c5633b205b26ed8994f90607868fe",
+          "queryIdsSha256": "36dce9192de1f2901e492d189826b9cd8200270a282c8866593f796a6cb1cd1d",
+          "submittedVertices": 214242,
+          "officialReusedVertices": 117822,
+          "candidateReusedVertices": 117822,
+          "officialBatchMs": 4.8,
+          "candidateBatchMs": 5.1
+        },
+        {
+          "heading": 1.859,
+          "modelVertexSha256": "4111597806c16b5558f74d79aabdfe1696bb5c1ecf0d484eba31333031f9968b",
+          "queryIdsSha256": "11b15dbab98932bb58a6f91537560bb6be4d348c9b62c259c61cc283c472c6ad",
+          "submittedVertices": 220746,
+          "officialReusedVertices": 112668,
+          "candidateReusedVertices": 112668,
+          "officialBatchMs": 5.6,
+          "candidateBatchMs": 5.3
+        },
+        {
+          "heading": 1.95,
+          "modelVertexSha256": "6eed7a56bc8be448205f44636bccd2118cc970475a9b6c83358cc75bad08e2a6",
+          "queryIdsSha256": "9683b61dd3bd62d304cb7214db8654dc334a1d8abff736fc175a3812fa204150",
+          "submittedVertices": 228306,
+          "officialReusedVertices": 214680,
+          "candidateReusedVertices": 214680,
+          "officialBatchMs": 1.1,
+          "candidateBatchMs": 1.5
+        },
+        {
+          "heading": 2.041,
+          "modelVertexSha256": "082f0edea4d8de766e7c60ca37174c568eafb067f450b1d2cd63e5d39091bd76",
+          "queryIdsSha256": "84c91d49e65dde27ee356aa8eb3aface4ab1d30fcf149fb729796b2884154f61",
+          "submittedVertices": 226380,
+          "officialReusedVertices": 126600,
+          "candidateReusedVertices": 126600,
+          "officialBatchMs": 4.9,
+          "candidateBatchMs": 4.9
+        },
+        {
+          "heading": 2.132,
+          "modelVertexSha256": "2d33e51900d6085daee3b269f65229834e0844d035832abc377e146302d3f232",
+          "queryIdsSha256": "735f891ead196c39aaaa4f44cf5ec3ebce5a7973dd405696e95f16483de68a53",
+          "submittedVertices": 234090,
+          "officialReusedVertices": 136014,
+          "candidateReusedVertices": 136014,
+          "officialBatchMs": 5.1,
+          "candidateBatchMs": 4.8
+        },
+        {
+          "heading": 2.223,
+          "modelVertexSha256": "82e548d6829cb85d69d6eaaedc92c2e7897c12e57b67dd7efa375dd77471ebdc",
+          "queryIdsSha256": "fdd5d63e64c2aef85ec494381c8584a41a198381968fc97c8030be9dd2aa2f59",
+          "submittedVertices": 225630,
+          "officialReusedVertices": 142878,
+          "candidateReusedVertices": 142878,
+          "officialBatchMs": 4.3,
+          "candidateBatchMs": 4.1
+        },
+        {
+          "heading": 2.314,
+          "modelVertexSha256": "bddd47165e373ada1ddb8685ab701799659375c71bc45641a523b19e66d7daeb",
+          "queryIdsSha256": "8950d7878b8771d5de5dafbcf8070c41265156db61c69a187a14ba947eca4933",
+          "submittedVertices": 226332,
+          "officialReusedVertices": 216642,
+          "candidateReusedVertices": 216642,
+          "officialBatchMs": 1.3,
+          "candidateBatchMs": 1.1
+        },
+        {
+          "heading": 2.405,
+          "modelVertexSha256": "eac04e1b1a0320782c1629dee7a66c345313038a3a4b7a88689b523a536adf07",
+          "queryIdsSha256": "50e4af7a0f7d85779d97db11c441f9a9f37c667cdd5562cb0b827dac82be1bf4",
+          "submittedVertices": 235386,
+          "officialReusedVertices": 146304,
+          "candidateReusedVertices": 146304,
+          "officialBatchMs": 4.4,
+          "candidateBatchMs": 4.2
+        },
+        {
+          "heading": 2.496,
+          "modelVertexSha256": "a50ba5bbf73ba9184b9f9dd60bea81c0b4652ba17c007fb5752220472f211330",
+          "queryIdsSha256": "a41230c4ce3e508bd1d682da8e58a855a210a0aa6d7431450cbed6d9eb0c1f50",
+          "submittedVertices": 241596,
+          "officialReusedVertices": 154704,
+          "candidateReusedVertices": 154704,
+          "officialBatchMs": 4.7,
+          "candidateBatchMs": 4.4
+        },
+        {
+          "heading": 2.587,
+          "modelVertexSha256": "beaead8dd3015ed57dae0bb1ef662943cf3c6a331456da8204a0f9c0d8a92f32",
+          "queryIdsSha256": "b519c9a288f2924fe69475c9975bb1d41bcd569a8b48691f1ea037263594e57a",
+          "submittedVertices": 257736,
+          "officialReusedVertices": 153354,
+          "candidateReusedVertices": 153354,
+          "officialBatchMs": 5.3,
+          "candidateBatchMs": 5.5
+        },
+        {
+          "heading": 2.678,
+          "modelVertexSha256": "f3d794be88ef8c7b31ca1798185b3ee7cc2e612ea04f96be3fd01a52d796efb8",
+          "queryIdsSha256": "bc8f77ef92174edad36f38ef95e608c2682ccd1e8802c12a548f264e76686603",
+          "submittedVertices": 261336,
+          "officialReusedVertices": 251136,
+          "candidateReusedVertices": 251136,
+          "officialBatchMs": 2.6,
+          "candidateBatchMs": 1.3
+        },
+        {
+          "heading": 2.769,
+          "modelVertexSha256": "77cad2d32866cd08f7fdbc1d958c6556186e77ca23d2af5f1e81ad28ffa38e29",
+          "queryIdsSha256": "d31bc41c6ab07bc8bd406be6b2a43403daed286878a79f45b653d7c694558cc0",
+          "submittedVertices": 281850,
+          "officialReusedVertices": 176664,
+          "candidateReusedVertices": 176664,
+          "officialBatchMs": 6.8,
+          "candidateBatchMs": 5.6
+        },
+        {
+          "heading": 2.86,
+          "modelVertexSha256": "0a6453cbc25667bf6e700b766df92bd892a00d3c5c59d7c0ba7e90969da7a323",
+          "queryIdsSha256": "398444fa1a5a46679b5760a5faef112642a21acc451cb604ad346e64fc8e1cf2",
+          "submittedVertices": 292410,
+          "officialReusedVertices": 181620,
+          "candidateReusedVertices": 181620,
+          "officialBatchMs": 6.1,
+          "candidateBatchMs": 5.8
+        },
+        {
+          "heading": 2.951,
+          "modelVertexSha256": "04bf0bf8104d45f3e4e53e5589e3db6b9effe8298155a1b39afa5b10213a3f3f",
+          "queryIdsSha256": "9e54a93740792da6f403b1708b1530099f8486f97a55ef8e64240dc30da56600",
+          "submittedVertices": 287910,
+          "officialReusedVertices": 193650,
+          "candidateReusedVertices": 193650,
+          "officialBatchMs": 5.1,
+          "candidateBatchMs": 5.2
+        },
+        {
+          "heading": 3.042,
+          "modelVertexSha256": "506c3972ff071c1a41f4579f2df6ce4667bebbb85b9064e4d18c3187db0b3673",
+          "queryIdsSha256": "17fbd4dacf6903a1895f6da5cd474c7ebbd80515162945e89bc05cb2d88d3886",
+          "submittedVertices": 309330,
+          "officialReusedVertices": 266274,
+          "candidateReusedVertices": 266274,
+          "officialBatchMs": 3,
+          "candidateBatchMs": 3.3
+        },
+        {
+          "heading": 3.133,
+          "modelVertexSha256": "daeae8bdc0f2ec49a78b1f34ca1ee4f26980fb41f839285fbec9bc16e4c363b8",
+          "queryIdsSha256": "bd6637fd81dfbca085c30b1a81886832def4a01d5b3fb9a1f1ef139a8d5e0a32",
+          "submittedVertices": 329994,
+          "officialReusedVertices": 219384,
+          "candidateReusedVertices": 219384,
+          "officialBatchMs": 5.9,
+          "candidateBatchMs": 6.1
+        },
+        {
+          "heading": 3.224,
+          "modelVertexSha256": "7315bd529701457b3b9005713b5f0275bc1a2d6df6a3f66a0872371e3505e4e0",
+          "queryIdsSha256": "cdc7f9736527db0df36272bf35f727dd650f6a8417c731c82979502e4b21c5d7",
+          "submittedVertices": 347622,
+          "officialReusedVertices": 232776,
+          "candidateReusedVertices": 232776,
+          "officialBatchMs": 6.1,
+          "candidateBatchMs": 6.2
+        },
+        {
+          "heading": 3.315,
+          "modelVertexSha256": "238af209b87476821f9ab1175e8cc58425781344ca91be1fb1eb94da1c790277",
+          "queryIdsSha256": "1173a37d1255d8de0ef29f7f69ebda01ede427f672ff2a72569a8676f92d2045",
+          "submittedVertices": 349068,
+          "officialReusedVertices": 240402,
+          "candidateReusedVertices": 240402,
+          "officialBatchMs": 5.8,
+          "candidateBatchMs": 6
+        },
+        {
+          "heading": 3.406,
+          "modelVertexSha256": "8cccd4875b933371ae74424ca5c4d7cef5b4fa1249384ac3895ef0ae576472fd",
+          "queryIdsSha256": "4b567aced65d9c3381efcaefe6d21c8ff659dfd05d2b3484ccb0b350af1235f8",
+          "submittedVertices": 357474,
+          "officialReusedVertices": 322908,
+          "candidateReusedVertices": 322908,
+          "officialBatchMs": 2.7,
+          "candidateBatchMs": 2.7
+        },
+        {
+          "heading": 3.497,
+          "modelVertexSha256": "6b311515702762e255efcd11542bba5085fcbdaf3c341b52f0853d90a04aa632",
+          "queryIdsSha256": "1ef27637c18d62b47accebb9ee722a66e69fe665a2ff7f033f2876d1902aa9d3",
+          "submittedVertices": 367788,
+          "officialReusedVertices": 261870,
+          "candidateReusedVertices": 261870,
+          "officialBatchMs": 5.8,
+          "candidateBatchMs": 5.8
+        },
+        {
+          "heading": 3.588,
+          "modelVertexSha256": "3deb36c527a93ece3cf5cc2736880fa16ac5b1f07b9feb059272a7205152af00",
+          "queryIdsSha256": "395dc37052606180a7bc7010f4602627a8807fcd85db7a1fa2141f1be4ecaca9",
+          "submittedVertices": 370752,
+          "officialReusedVertices": 263934,
+          "candidateReusedVertices": 263934,
+          "officialBatchMs": 6,
+          "candidateBatchMs": 5.9
+        },
+        {
+          "heading": 3.679,
+          "modelVertexSha256": "bc8700e20253f93526ad5f9e63272e684d5694b49b56ba9f3f67c601e4b14411",
+          "queryIdsSha256": "08df00ccebf33a7b78ff009bac82dfa1c4710bf5f24529c948ca949832ca763f",
+          "submittedVertices": 385008,
+          "officialReusedVertices": 268338,
+          "candidateReusedVertices": 268338,
+          "officialBatchMs": 6.7,
+          "candidateBatchMs": 6.7
+        },
+        {
+          "heading": 3.77,
+          "modelVertexSha256": "5f943ef8000814199537297499acdeb6d40b3ea6633ded3c6fb86b5046b0ec7c",
+          "queryIdsSha256": "124e72a172de75ed44065671f8545c1e900cc70254361c3f18307abf88f6e68a",
+          "submittedVertices": 395046,
+          "officialReusedVertices": 365538,
+          "candidateReusedVertices": 365538,
+          "officialBatchMs": 2.5,
+          "candidateBatchMs": 2.9
+        },
+        {
+          "heading": 3.861,
+          "modelVertexSha256": "9992e42097ed0fdc032092face97a46716b2d07ffee9649b748623e25869e25c",
+          "queryIdsSha256": "edc4d0bdd6681cacc20397dd29bf51c25e69f0b61019e81fbb2146a324e09668",
+          "submittedVertices": 389460,
+          "officialReusedVertices": 293622,
+          "candidateReusedVertices": 293622,
+          "officialBatchMs": 5.4,
+          "candidateBatchMs": 5.7
+        },
+        {
+          "heading": 3.952,
+          "modelVertexSha256": "e738def06e447959ce2eec81a83aa1bc8ce59c23cefe93414b91c042a9e02ea9",
+          "queryIdsSha256": "2a3c026fec676877c931ea4954a0ef85c1571b3f98bc32e03d140c20edbe6a28",
+          "submittedVertices": 395862,
+          "officialReusedVertices": 286614,
+          "candidateReusedVertices": 286614,
+          "officialBatchMs": 6,
+          "candidateBatchMs": 6.1
+        },
+        {
+          "heading": 4.043,
+          "modelVertexSha256": "46fed8a764fad5d25043525d7695d5180063094cabd42551def98a9278dd6457",
+          "queryIdsSha256": "99e2c8497f648965abc01e788b82c2688c9d45b737f33af690604039e10ff01c",
+          "submittedVertices": 409134,
+          "officialReusedVertices": 95076,
+          "candidateReusedVertices": 304794,
+          "officialBatchMs": 16.7,
+          "candidateBatchMs": 6.1
+        },
+        {
+          "heading": 4.134,
+          "modelVertexSha256": "3b074eb86d6de0a43666f45a82fde7dd1f4db29c8d0133764f9402fb65b4fad9",
+          "queryIdsSha256": "d068bb849ed37198522ac4a650d1055f564f2931335b08b800b5bdbce904a988",
+          "submittedVertices": 413790,
+          "officialReusedVertices": 30096,
+          "candidateReusedVertices": 369516,
+          "officialBatchMs": 19.9,
+          "candidateBatchMs": 3.7
+        },
+        {
+          "heading": 4.225,
+          "modelVertexSha256": "0ce79e5cec9c4d65765fb0cd22631aa7890da059e6892c5bf4246bc661660d30",
+          "queryIdsSha256": "edf52d7343757e17d8ade2e68496e6fe1e2903f8e91d86c80299efbe81823b9d",
+          "submittedVertices": 427122,
+          "officialReusedVertices": 810,
+          "candidateReusedVertices": 305244,
+          "officialBatchMs": 22.4,
+          "candidateBatchMs": 7.2
+        },
+        {
+          "heading": 4.316,
+          "modelVertexSha256": "e54c53705dbf85cdf592427cbfb81661a32d330d86b1c86fcc55c713eaaee137",
+          "queryIdsSha256": "d5bcf30cc217cc929856924cf72b5816322e96d6be8aa5759862db8ca625c981",
+          "submittedVertices": 431904,
+          "officialReusedVertices": 0,
+          "candidateReusedVertices": 320532,
+          "officialBatchMs": 22,
+          "candidateBatchMs": 7.2
+        },
+        {
+          "heading": 4.407,
+          "modelVertexSha256": "6732be1d58783fbc729de5a9b4cfbe2cb6bbd0ca3b0f4ffb0254ab449b1cba20",
+          "queryIdsSha256": "dda474574b3bd11efd645e7bf757b4f7032a09bf10796a0d46d32704f3f32dd3",
+          "submittedVertices": 430104,
+          "officialReusedVertices": 330,
+          "candidateReusedVertices": 302202,
+          "officialBatchMs": 21.6,
+          "candidateBatchMs": 7.5
+        }
+      ],
+      "official": {
+        "batch": {
+          "median": 4.8,
+          "p95": 19.9,
+          "max": 22.4
+        },
+        "total": {
+          "median": 8.0,
+          "p95": 23.2,
+          "max": 27.7
+        }
+      },
+      "candidate": {
+        "batch": {
+          "median": 4.7,
+          "p95": 6.7,
+          "max": 7.5
+        },
+        "total": {
+          "median": 7.8,
+          "p95": 9.8,
+          "max": 10.6
+        }
+      },
+      "officialReusedVertices": 7755948,
+      "candidateReusedVertices": 9231924
+    },
+    "outer": {
+      "eyeStartXZ": [
+        116,
+        0
+      ],
+      "nativeAdapter": "apple",
+      "architecture": "metal-3",
+      "fallback": false,
+      "externalRequests": 0,
+      "allFrameVertexHashesEqual": true,
+      "allQueryIdsEqual": true,
+      "frames": [
+        {
+          "heading": 0.13,
+          "modelVertexSha256": "757ebb61ddfcba210cf0f2f313a13370fb3eb3b614bbb93d1b3bfa8e46341333",
+          "queryIdsSha256": "9d213cb4749f2d10b57401baa4fa1cfae776344c4f6522247c1ef63bbcda2d0e",
+          "submittedVertices": 210714,
+          "officialReusedVertices": 169854,
+          "candidateReusedVertices": 169854,
+          "officialBatchMs": 2.8,
+          "candidateBatchMs": 2.9
+        },
+        {
+          "heading": 0.221,
+          "modelVertexSha256": "1b8a4b1592bb12e55c225783627dc212b5e18cac0406cfc9c5d4b945346e1e53",
+          "queryIdsSha256": "9d213cb4749f2d10b57401baa4fa1cfae776344c4f6522247c1ef63bbcda2d0e",
+          "submittedVertices": 193452,
+          "officialReusedVertices": 185814,
+          "candidateReusedVertices": 185814,
+          "officialBatchMs": 1,
+          "candidateBatchMs": 1
+        },
+        {
+          "heading": 0.312,
+          "modelVertexSha256": "62ad4a7d88ba3cf746bb12b0ea4516027879e4659b819f76cbbdc2fc7d80bc8f",
+          "queryIdsSha256": "ca5b7c2b2a05866e7cc5b949abb0177e2ac31fc298fa428c3122286433930d57",
+          "submittedVertices": 183174,
+          "officialReusedVertices": 175032,
+          "candidateReusedVertices": 175032,
+          "officialBatchMs": 0.7,
+          "candidateBatchMs": 0.9
+        },
+        {
+          "heading": 0.403,
+          "modelVertexSha256": "a4956f7f378e6a55ad1d1cd1ffa80a6deab5e6829481c158edf4624960c0daaf",
+          "queryIdsSha256": "999a47866810faf5c22f51a44d54c67a1782cc2a4816557c2ea795969ec29d51",
+          "submittedVertices": 179418,
+          "officialReusedVertices": 160572,
+          "candidateReusedVertices": 160572,
+          "officialBatchMs": 1.4,
+          "candidateBatchMs": 1.4
+        },
+        {
+          "heading": 0.494,
+          "modelVertexSha256": "6ad9c0205bff529c237422e350be46a3844f20368d509d1e52e8ab6a1e1f7741",
+          "queryIdsSha256": "999a47866810faf5c22f51a44d54c67a1782cc2a4816557c2ea795969ec29d51",
+          "submittedVertices": 186372,
+          "officialReusedVertices": 164640,
+          "candidateReusedVertices": 164640,
+          "officialBatchMs": 1.6,
+          "candidateBatchMs": 1.8
+        },
+        {
+          "heading": 0.585,
+          "modelVertexSha256": "5e0f574328319a8164db32d7f48de2dc55cd9df659ff78779b70db35ac74e3b5",
+          "queryIdsSha256": "2809b85e51f059681e26e534d707605c21a1254dd73c384e4d4b530e6d560d6c",
+          "submittedVertices": 186930,
+          "officialReusedVertices": 173262,
+          "candidateReusedVertices": 173262,
+          "officialBatchMs": 1.1,
+          "candidateBatchMs": 1
+        },
+        {
+          "heading": 0.676,
+          "modelVertexSha256": "87ead80935c80e5da88b9e5f9276e084febec7f63341264e2a647d21e7e6b046",
+          "queryIdsSha256": "b22ff8f6e8840c7fd6a30b0c403570b9b3d9a521389dbc8104b291994c5e3f8b",
+          "submittedVertices": 174468,
+          "officialReusedVertices": 157698,
+          "candidateReusedVertices": 157698,
+          "officialBatchMs": 1.3,
+          "candidateBatchMs": 1.2
+        },
+        {
+          "heading": 0.767,
+          "modelVertexSha256": "a4fcef78c2f94f7e1bbd984f50bbacce0db6ca2ce0119163fc23a82c16e933d6",
+          "queryIdsSha256": "6193348474bcf61d2000515fa094b7cf7cacf16f68960456dfa7712f7d5f2b95",
+          "submittedVertices": 163620,
+          "officialReusedVertices": 159414,
+          "candidateReusedVertices": 159414,
+          "officialBatchMs": 0.6,
+          "candidateBatchMs": 0.7
+        },
+        {
+          "heading": 0.858,
+          "modelVertexSha256": "48e8133c0e15fca81912b00961d6a0a7c24f56af53edbd86f30a6395471e349f",
+          "queryIdsSha256": "8c4c81946b1d924897dee9fee15d1c11e6e732744bad9214a4964a2acf762ae9",
+          "submittedVertices": 168270,
+          "officialReusedVertices": 151830,
+          "candidateReusedVertices": 151830,
+          "officialBatchMs": 1.1,
+          "candidateBatchMs": 1.2
+        },
+        {
+          "heading": 0.949,
+          "modelVertexSha256": "140a73153e7a93eed03e471af62504e3da6951b5736de180ba892a6b116e8a9c",
+          "queryIdsSha256": "6c328561bc30cfc1c534793203883f34ab408fcc0fb1764f2aa18ef25aca07b0",
+          "submittedVertices": 166710,
+          "officialReusedVertices": 162540,
+          "candidateReusedVertices": 162540,
+          "officialBatchMs": 0.6,
+          "candidateBatchMs": 0.7
+        },
+        {
+          "heading": 1.04,
+          "modelVertexSha256": "0414476ad149d02638376f38a32189820775528e57af14c2bb332d592a54a0b4",
+          "queryIdsSha256": "6c328561bc30cfc1c534793203883f34ab408fcc0fb1764f2aa18ef25aca07b0",
+          "submittedVertices": 162546,
+          "officialReusedVertices": 156738,
+          "candidateReusedVertices": 156738,
+          "officialBatchMs": 0.7,
+          "candidateBatchMs": 0.8
+        },
+        {
+          "heading": 1.131,
+          "modelVertexSha256": "a2cab42394b49f11b67483fc84aec15c6b1a79c690ad080dc4be15492c7da9ee",
+          "queryIdsSha256": "6a534fd44db20a91f745f57710abc7d0b037814aedfc9f3d02d4f90f1b8fbc1d",
+          "submittedVertices": 172104,
+          "officialReusedVertices": 144072,
+          "candidateReusedVertices": 144072,
+          "officialBatchMs": 1.8,
+          "candidateBatchMs": 1.8
+        },
+        {
+          "heading": 1.222,
+          "modelVertexSha256": "cf315a06d70d97d47bf2679ce031468f2f58eb4ade50f619cb13b35f8fbd6293",
+          "queryIdsSha256": "619e869a7ed6571f1c75fad143fe7f28ad4ab29dea647dc5592d2b70d13bcf69",
+          "submittedVertices": 185232,
+          "officialReusedVertices": 165882,
+          "candidateReusedVertices": 165882,
+          "officialBatchMs": 1.5,
+          "candidateBatchMs": 1.4
+        },
+        {
+          "heading": 1.313,
+          "modelVertexSha256": "0f6062468decf59894f954081dc4df602bd9d2f2195a0b238eec6fd743b933b5",
+          "queryIdsSha256": "f1336b735e00c225d9d560809376ea055760114bd6327062ffe59d47a066039d",
+          "submittedVertices": 179820,
+          "officialReusedVertices": 175098,
+          "candidateReusedVertices": 175098,
+          "officialBatchMs": 0.9,
+          "candidateBatchMs": 0.9
+        },
+        {
+          "heading": 1.404,
+          "modelVertexSha256": "c480f8424c63b4692897de83f83348f55c53470b1888a5ef2564fddb410eae1b",
+          "queryIdsSha256": "cef968aea552c448c48276c706de37ca4801ad2d720f01da5684ffc9e93fe4ec",
+          "submittedVertices": 174024,
+          "officialReusedVertices": 164934,
+          "candidateReusedVertices": 164934,
+          "officialBatchMs": 1,
+          "candidateBatchMs": 1
+        },
+        {
+          "heading": 1.495,
+          "modelVertexSha256": "065e6ffa9e96c63d20e4951e11b3fa5be08606bf589f0fae05d14ad67cc27a28",
+          "queryIdsSha256": "0a54c0e09ab6f66ed6e2817dd51cf9a2b08cde868a1e34202d22895ffd2876af",
+          "submittedVertices": 170178,
+          "officialReusedVertices": 161448,
+          "candidateReusedVertices": 161448,
+          "officialBatchMs": 0.9,
+          "candidateBatchMs": 1
+        },
+        {
+          "heading": 1.586,
+          "modelVertexSha256": "b86537f3ce2d2418a5e23aac323c85bb3a978c67daad884881555dcbe30fbded",
+          "queryIdsSha256": "81c1e17cf079997f5d8866f69ed87ffd438a75403a3768822f869c55fa7edd29",
+          "submittedVertices": 183624,
+          "officialReusedVertices": 164562,
+          "candidateReusedVertices": 164562,
+          "officialBatchMs": 1.4,
+          "candidateBatchMs": 1.5
+        },
+        {
+          "heading": 1.677,
+          "modelVertexSha256": "079126dc5bf703cd2dce2129e831987dd60bf7b0ade03ac9b5ffb6572d386c8d",
+          "queryIdsSha256": "681837f11408d2676a90f5001c72f5d7f819c2acf49318012c477eb1cf89556b",
+          "submittedVertices": 192390,
+          "officialReusedVertices": 174648,
+          "candidateReusedVertices": 174648,
+          "officialBatchMs": 1.5,
+          "candidateBatchMs": 1.6
+        },
+        {
+          "heading": 1.768,
+          "modelVertexSha256": "32c384a03ca206d98e9d832a17307e1ebb0aec8beb50d06b68766eaa237b4062",
+          "queryIdsSha256": "9c18a7f73cf429ad2e85ca993519824866044870178712766c75be02c1282787",
+          "submittedVertices": 187326,
+          "officialReusedVertices": 167154,
+          "candidateReusedVertices": 167154,
+          "officialBatchMs": 1.6,
+          "candidateBatchMs": 1.7
+        },
+        {
+          "heading": 1.859,
+          "modelVertexSha256": "13dcd468d5da9d5299cb4c20e87f180df2b22060732ee17c2ecf5326e57638d7",
+          "queryIdsSha256": "d180ea8fb9c83058824c8bf8f727f76066c223459ab7b7988328832a194c7eb0",
+          "submittedVertices": 188496,
+          "officialReusedVertices": 175506,
+          "candidateReusedVertices": 175506,
+          "officialBatchMs": 1.3,
+          "candidateBatchMs": 1.6
+        },
+        {
+          "heading": 1.95,
+          "modelVertexSha256": "18118d2a0bd12a5b18e7e1796e0f6988d53c0db39299eedeaba4e63c1f881254",
+          "queryIdsSha256": "0700088258b32fc279b8a4249f06552ec1dcebab5868fa384c69a3a1f95c564b",
+          "submittedVertices": 199032,
+          "officialReusedVertices": 175110,
+          "candidateReusedVertices": 175110,
+          "officialBatchMs": 1.9,
+          "candidateBatchMs": 1.8
+        },
+        {
+          "heading": 2.041,
+          "modelVertexSha256": "f2b83f0ce7948f95d2c1728e2db3626708e1e853fb346016c3ceb4bba22a718e",
+          "queryIdsSha256": "52b1f5da29a54cb1042f37a09b28656075d9b26a4d672483b4c70e7197590f00",
+          "submittedVertices": 216996,
+          "officialReusedVertices": 195396,
+          "candidateReusedVertices": 195396,
+          "officialBatchMs": 1.9,
+          "candidateBatchMs": 1.9
+        },
+        {
+          "heading": 2.132,
+          "modelVertexSha256": "2b42fcdec7aebc4395049d421dfe0b28e06ead537ea52bd6e2ce10010aa7877d",
+          "queryIdsSha256": "47df57bb90a6286b6c905d2930debbe2595101ea8ee907e5c990da414b0ff9a3",
+          "submittedVertices": 245556,
+          "officialReusedVertices": 211032,
+          "candidateReusedVertices": 211032,
+          "officialBatchMs": 2.4,
+          "candidateBatchMs": 2.9
+        },
+        {
+          "heading": 2.223,
+          "modelVertexSha256": "b15cd7048b808f4ac2bc8672bc905ce89f0425475813a5d3d1b5b9a2908e1ed5",
+          "queryIdsSha256": "c6855da139cbf4492f74af960e66c749bf1e51003f6fb458ef7c9df0de2c4636",
+          "submittedVertices": 252300,
+          "officialReusedVertices": 240630,
+          "candidateReusedVertices": 240630,
+          "officialBatchMs": 1.3,
+          "candidateBatchMs": 1.4
+        },
+        {
+          "heading": 2.314,
+          "modelVertexSha256": "a163e03ac5ad9ed5332bf42db5cef39a4fa60ea12c5072ed5d40cbc9b6b1b747",
+          "queryIdsSha256": "adf0efe69dba14dc7370f6568f32d56c0580764e1f8f32152e98ea149b2b1c0b",
+          "submittedVertices": 237282,
+          "officialReusedVertices": 203112,
+          "candidateReusedVertices": 203112,
+          "officialBatchMs": 2.6,
+          "candidateBatchMs": 2.4
+        },
+        {
+          "heading": 2.405,
+          "modelVertexSha256": "0c1ae4423ae1918f7d0a5fe569c55eb7ca89c9a45b230712c0909281553c429a",
+          "queryIdsSha256": "adf0efe69dba14dc7370f6568f32d56c0580764e1f8f32152e98ea149b2b1c0b",
+          "submittedVertices": 240894,
+          "officialReusedVertices": 230214,
+          "candidateReusedVertices": 230214,
+          "officialBatchMs": 1.2,
+          "candidateBatchMs": 1.3
+        },
+        {
+          "heading": 2.496,
+          "modelVertexSha256": "f1d39593492767ddab1fa78e0aea1b9563cc4988255d2e1fcc0a206db8af8fdf",
+          "queryIdsSha256": "677ea4ed7d9e4fe6ce2349b2cd0ab09e98ed00dfae101ef4d6676ad6471c66be",
+          "submittedVertices": 247788,
+          "officialReusedVertices": 218136,
+          "candidateReusedVertices": 218136,
+          "officialBatchMs": 2.2,
+          "candidateBatchMs": 2.1
+        },
+        {
+          "heading": 2.587,
+          "modelVertexSha256": "e907c602eb6c26c6dab418c71ff8136b3a102dd92b185de9e449f7067b3c134a",
+          "queryIdsSha256": "618e250d5f4d755f8d743cb862a28e676f70974847a6e2fa008fb33bb256f0b7",
+          "submittedVertices": 260052,
+          "officialReusedVertices": 240882,
+          "candidateReusedVertices": 240882,
+          "officialBatchMs": 1.7,
+          "candidateBatchMs": 1.7
+        },
+        {
+          "heading": 2.678,
+          "modelVertexSha256": "f5267e620cc2936adfb334f0283f4e04dadbda2124fef52184f1359fec7d5ed3",
+          "queryIdsSha256": "da3bc983746056a6c179c9ec13c5664deaa6648cd039ce1d1613b8ae8ff12306",
+          "submittedVertices": 269616,
+          "officialReusedVertices": 248124,
+          "candidateReusedVertices": 248124,
+          "officialBatchMs": 1.8,
+          "candidateBatchMs": 1.8
+        },
+        {
+          "heading": 2.769,
+          "modelVertexSha256": "0db0c455de471585cf754557da73901e5a926f12c22f695429e56de530a0c7ec",
+          "queryIdsSha256": "b9b87af3371205f742fbee0dbdbf0853afcf454d630753150c3a7b0ad29681fb",
+          "submittedVertices": 304698,
+          "officialReusedVertices": 262026,
+          "candidateReusedVertices": 262026,
+          "officialBatchMs": 2.9,
+          "candidateBatchMs": 3.4
+        },
+        {
+          "heading": 2.86,
+          "modelVertexSha256": "7854e0eec070496915aa3dac62ba4c8b7411e77d07193a6cafe0eb4d109bbce1",
+          "queryIdsSha256": "5ef5cde909ec3ea0f173196f37218605aa23bdb78b1daddfd1885507ecfb10a1",
+          "submittedVertices": 319038,
+          "officialReusedVertices": 290706,
+          "candidateReusedVertices": 290706,
+          "officialBatchMs": 2.4,
+          "candidateBatchMs": 2.5
+        },
+        {
+          "heading": 2.951,
+          "modelVertexSha256": "7a82379a33399b45f72c1fcc44e335c143641681c53b5ee4c0fb6f86651cb499",
+          "queryIdsSha256": "82fdd315b3a954ab5884ca8e364c16f428c69cece69f7671c23540d89c45fba1",
+          "submittedVertices": 345732,
+          "officialReusedVertices": 314442,
+          "candidateReusedVertices": 314442,
+          "officialBatchMs": 2.5,
+          "candidateBatchMs": 2.7
+        },
+        {
+          "heading": 3.042,
+          "modelVertexSha256": "0bc65bc77b398dd92395d36bc6993d9bf3b7404c4d6b39f2e554326e8e351f70",
+          "queryIdsSha256": "70da3a7dded7d43fe68d9359c945a4ad252bc3d39609668f96521c9c5a9c49ff",
+          "submittedVertices": 348546,
+          "officialReusedVertices": 328956,
+          "candidateReusedVertices": 328956,
+          "officialBatchMs": 2,
+          "candidateBatchMs": 2.1
+        },
+        {
+          "heading": 3.133,
+          "modelVertexSha256": "eeaf160586404ab106eb2768fbf7c7ec6ad85955e93ae69e0426814fcb68191c",
+          "queryIdsSha256": "b54dacc31460e0448e9d1e1153a96c3fe0b0710a4256266f399b682917fefbc9",
+          "submittedVertices": 358110,
+          "officialReusedVertices": 320970,
+          "candidateReusedVertices": 320970,
+          "officialBatchMs": 2.8,
+          "candidateBatchMs": 3
+        },
+        {
+          "heading": 3.224,
+          "modelVertexSha256": "7256515dcf9f492fd1e9e55a212df49cb9361f1cef5b59bcd8de746f17c73e03",
+          "queryIdsSha256": "96621d7df3f059c73b6e65750428952410b09d4330668000c7ab25f269fe9f6b",
+          "submittedVertices": 385512,
+          "officialReusedVertices": 339198,
+          "candidateReusedVertices": 339198,
+          "officialBatchMs": 3.4,
+          "candidateBatchMs": 3.4
+        },
+        {
+          "heading": 3.315,
+          "modelVertexSha256": "80d37f3c413f25c954d0f778e86829247db732026faf596cab3de0796dcea54c",
+          "queryIdsSha256": "1534282fd692ea508e52efb4b4a2ae29d7992159af141deb011d1e4200996818",
+          "submittedVertices": 388782,
+          "officialReusedVertices": 360120,
+          "candidateReusedVertices": 360120,
+          "officialBatchMs": 2.3,
+          "candidateBatchMs": 2.6
+        },
+        {
+          "heading": 3.406,
+          "modelVertexSha256": "b0892609164da1bd5d6226a42498b64a2c7da1514998d533f060b5501a493fc0",
+          "queryIdsSha256": "cce10b9b253c790189d60efc229ecc669b52c68f6ded3a5db4b7fdcd6c855394",
+          "submittedVertices": 392190,
+          "officialReusedVertices": 346770,
+          "candidateReusedVertices": 361110,
+          "officialBatchMs": 3.2,
+          "candidateBatchMs": 2.4
+        },
+        {
+          "heading": 3.497,
+          "modelVertexSha256": "b97d70569de64bf3dbe5708b0d45ad9444c9797bb863cc093158dd44d4b01a1b",
+          "queryIdsSha256": "3c2eae673374d095f273a5de5512951b8d528eb30794105f40ea6a905ac0a135",
+          "submittedVertices": 383568,
+          "officialReusedVertices": 360768,
+          "candidateReusedVertices": 360768,
+          "officialBatchMs": 2,
+          "candidateBatchMs": 2.2
+        },
+        {
+          "heading": 3.588,
+          "modelVertexSha256": "3676ee14954fda3e2fa3b2915b876da9ec15f5fe4662b4a74a3763594d1b4912",
+          "queryIdsSha256": "0665216e7fdedaa9d8ee650169981eb2bafae35bb3b7a4b1e99d595f23c16ce0",
+          "submittedVertices": 373746,
+          "officialReusedVertices": 356226,
+          "candidateReusedVertices": 356226,
+          "officialBatchMs": 1.8,
+          "candidateBatchMs": 2.6
+        },
+        {
+          "heading": 3.679,
+          "modelVertexSha256": "389d73931646db7bb883145522be3c9233c40af7d9b551256806ceb615618dd9",
+          "queryIdsSha256": "618ae7698d25e91018ffeb3f42741f054dde84ad7af92127b8c4fa22a067c481",
+          "submittedVertices": 380256,
+          "officialReusedVertices": 353916,
+          "candidateReusedVertices": 353916,
+          "officialBatchMs": 2.3,
+          "candidateBatchMs": 2.6
+        },
+        {
+          "heading": 3.77,
+          "modelVertexSha256": "680f5521a77ba82dcc818a15b983b2fb938d9170ca149636c52721c91855128c",
+          "queryIdsSha256": "618ae7698d25e91018ffeb3f42741f054dde84ad7af92127b8c4fa22a067c481",
+          "submittedVertices": 388758,
+          "officialReusedVertices": 357006,
+          "candidateReusedVertices": 357006,
+          "officialBatchMs": 2.5,
+          "candidateBatchMs": 2.6
+        },
+        {
+          "heading": 3.861,
+          "modelVertexSha256": "b309a4163d787bb8ef30ca81423a83fc5c0dd765ba833daeefa65706faf8069a",
+          "queryIdsSha256": "81464e81651c4b31fc41ead15699f91ec480f1d4ea6faaf888a76aaff124d66e",
+          "submittedVertices": 379386,
+          "officialReusedVertices": 372006,
+          "candidateReusedVertices": 372006,
+          "officialBatchMs": 1.4,
+          "candidateBatchMs": 1.5
+        },
+        {
+          "heading": 3.952,
+          "modelVertexSha256": "3197a1729b09dcc3039fc08cbb2391cf641f5f22b3a6cbb5faa85502e1cda3ac",
+          "queryIdsSha256": "e60bd382c893002ae2d37cb8aedfacf47da780e757caddf0424a61a385400933",
+          "submittedVertices": 360954,
+          "officialReusedVertices": 335274,
+          "candidateReusedVertices": 335274,
+          "officialBatchMs": 2.1,
+          "candidateBatchMs": 2.3
+        },
+        {
+          "heading": 4.043,
+          "modelVertexSha256": "355a7acd90baa3881b4a99e1d20606e6222448443f6708106ddea30cba39da39",
+          "queryIdsSha256": "6bf7133023fd6301afdba4380213ab029469c060652f5c64ea917114720c1e2a",
+          "submittedVertices": 383820,
+          "officialReusedVertices": 339354,
+          "candidateReusedVertices": 339354,
+          "officialBatchMs": 3.2,
+          "candidateBatchMs": 3.1
+        },
+        {
+          "heading": 4.134,
+          "modelVertexSha256": "2ec200213b34ca9ee6a421814699a51f2f871974b7dab95989c7ab5ee89d9a3b",
+          "queryIdsSha256": "8cb0d82d22ae9c951c5657ce40da8ff3ca49688c4d42c255dba3997100def7c2",
+          "submittedVertices": 402030,
+          "officialReusedVertices": 200820,
+          "candidateReusedVertices": 369510,
+          "officialBatchMs": 10.7,
+          "candidateBatchMs": 3
+        },
+        {
+          "heading": 4.225,
+          "modelVertexSha256": "1cfc6c5fef79a75b621dd9dc6b2ccdc9dbfb7923931e90d5bd75d51daa7c9fef",
+          "queryIdsSha256": "8f81675fb07e880a35cabf829e8265cf0ecbc1054bf9d7ff70fa1e71580096a9",
+          "submittedVertices": 422760,
+          "officialReusedVertices": 32100,
+          "candidateReusedVertices": 369156,
+          "officialBatchMs": 20.4,
+          "candidateBatchMs": 4.2
+        },
+        {
+          "heading": 4.316,
+          "modelVertexSha256": "1ba24a926c270bca814d00ad030fc6d3fbd5ba27823f6b34182cdf72714d91b7",
+          "queryIdsSha256": "f195778ffceed8bd9459a072b0f6ca22958f66fc0101c4a89d3c5e53c5800933",
+          "submittedVertices": 440544,
+          "officialReusedVertices": 0,
+          "candidateReusedVertices": 367164,
+          "officialBatchMs": 22.1,
+          "candidateBatchMs": 4.9
+        },
+        {
+          "heading": 4.407,
+          "modelVertexSha256": "47b699096315a6ee7882213d462181dc6d614b3a74ec413dbff3971d8e4c44c2",
+          "queryIdsSha256": "161b6ec1529eea317f89a94b40e973695de7e124d68958dba79430d297638c75",
+          "submittedVertices": 429516,
+          "officialReusedVertices": 0,
+          "candidateReusedVertices": 359994,
+          "officialBatchMs": 21,
+          "candidateBatchMs": 4.9
+        }
+      ],
+      "official": {
+        "batch": {
+          "median": 1.8,
+          "p95": 10.7,
+          "max": 22.1
+        },
+        "total": {
+          "median": 5.05,
+          "p95": 13.5,
+          "max": 24.9
+        }
+      },
+      "candidate": {
+        "batch": {
+          "median": 1.8,
+          "p95": 3.4,
+          "max": 4.9
+        },
+        "total": {
+          "median": 5.1,
+          "p95": 7.1,
+          "max": 7.9
+        }
+      },
+      "officialReusedVertices": 10543992,
+      "candidateReusedVertices": 11791236
+    }
+  },
+  "p95Method": "sorted samples at index floor(n*0.95)-1, zero-based"
+}

@@ -102,3 +102,34 @@ test("rejects invalid snapshots and invalidates any exact placement change", () 
   world[12] = Number.MAX_VALUE;
   expect(() => c.batch([a], 3)).toThrow();
 });
+
+test("reuses surviving snapshots throughout an oversized frame without changing its bounded LRU", () => {
+  const raw = triangle(), geometry = prepare(raw);
+  const a = { geometry, world: matrix(), instanceId: 0 },
+    b = { ...a, instanceId: 1 },
+    c = { ...a, instanceId: 2 };
+  const cached = cache(6);
+  const expected = direct([a, b, c].map((p) => ({ ...raw, world: p.world })), 9);
+  expect(cached.batch([a, b, c], 9).reusedVertices).toBe(0);
+  const next = cached.batch([a, b, c], 9);
+  expect(next.reusedVertices).toBe(6);
+  expect(next.vertices).toEqual(expected);
+  // The retained budget still holds only the last two instances.
+  expect(cached.batch([a], 3).reusedVertices).toBe(0);
+  expect(cached.batch([c], 3).reusedVertices).toBe(3);
+});
+
+test("pending reuse cannot resurrect an earlier pose after a duplicate instance is changed", () => {
+  const geometry = prepare(triangle()), a = { geometry, world: matrix(), instanceId: 0 };
+  const b = { ...a, instanceId: 1 }, changed = { ...a, world: matrix() };
+  changed.world[12] = 2;
+  const c = cache(3);
+  c.batch([a], 3);
+  expect(c.batch([b, changed, a], 9).reusedVertices).toBe(0);
+  expect(c.batch([a], 3).reusedVertices).toBe(3);
+  const destination = new Float32Array(108).fill(7);
+  expect(() => c.batch([b, a, { ...a, world: matrix().fill(0) }], 9, destination)).toThrow();
+  expect(destination.every((v) => v === 7)).toBe(true);
+  c.clear();
+  expect(c.batch([a], 3).reusedVertices).toBe(0);
+});

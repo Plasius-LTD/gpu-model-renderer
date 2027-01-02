@@ -16,7 +16,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Reuse matching native draw snapshots scheduled later in oversized frames instead of evicting and retranslating them before use, without increasing the retained LRU vertex budget (#56).
 
 - **Security**
   - (placeholder)
